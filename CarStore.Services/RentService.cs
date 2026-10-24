@@ -289,6 +289,8 @@ using System.Threading.Tasks;
                 RentPrice = totalPrice,
                 Status = ReservationStatus.Pending,
                 BookingReference = GenerateBookingReference(),
+                TotalPrice= totalPrice,
+                RentnalDurationInDays= (int)dailyPrice,
                 // Driver information
                 DriverDetails = new DriverDetails
                 {
