@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CarStore.Services.Services
+namespace CarStore.Services
 {
     public class StripePaymentService : IStripePaymentService
     {
