@@ -11,6 +11,7 @@ using CarStore.Shared;
 using CarStore.Shared.C_DTOs;
 using CarStore.Shared.CommonResult;
 using FluentValidation;
+using Google.Apis.Auth.OAuth2;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using Stripe;
@@ -339,6 +340,7 @@ using System.Threading.Tasks;
                 .Add(rentalPayment);
 
             await _unitOfWork.SaveChangesAsync();
+            Console.WriteLine($"ClientSecret is {paymentIntent.ClientSecret}");
 
             // 12. Return reservation and payment details
             return new ReservationPaymentDto
@@ -350,7 +352,7 @@ using System.Threading.Tasks;
                 TotalPrice = totalPrice,
                 CarId = car.Id,
                 Status = ReservationStatus.Pending,
-                ClientSecret = paymentIntent.ClientSecret
+                ClientSecret = paymentIntent.ClientSecret,
             };
         }
         /*-----------------Helpers--------------------*/

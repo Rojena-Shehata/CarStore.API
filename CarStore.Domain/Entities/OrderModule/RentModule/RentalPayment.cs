@@ -11,7 +11,7 @@ namespace CarStore.Domain.Entities.OrderModule.RentModule
     {
         public decimal Amount { get; set; }
         public PaymentStatus PaymentStatus { get; set; }
-        public string StripePaymentIntentId { get; set; } = string.Empty;  //GUID
+        public string StripePaymentIntentId { get; set; } = string.Empty;  
         public DateTime PaymentDate { get; set; } = DateTime.UtcNow; //Iautitable
         /*----------------------Identity BD-------------*/
         public string UserId { get; set; } = string.Empty;
