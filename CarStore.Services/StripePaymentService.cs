@@ -55,7 +55,9 @@ namespace CarStore.Services
                 AutomaticPaymentMethods =
                     new PaymentIntentAutomaticPaymentMethodsOptions
                     {
-                        Enabled = true
+                        Enabled = true,
+                                AllowRedirects = "never"
+
                     },
 
                 Metadata = new Dictionary<string, string>

@@ -288,7 +288,7 @@ using System.Threading.Tasks;
                 PickupOfficeId = createReservationDto.PickupOfficeId,
                 ReturnOfficeId = createReservationDto.ReturnOfficeId,
                 RentPrice = totalPrice,
-                Status = ReservationStatus.Pending,
+               // Status = ReservationStatus.Pending,
                 BookingReference = GenerateBookingReference(),
                 TotalPrice= totalPrice,
                 RentnalDurationInDays= (int)dailyPrice,
@@ -351,7 +351,7 @@ using System.Threading.Tasks;
                 DailyPrice = dailyPrice,
                 TotalPrice = totalPrice,
                 CarId = car.Id,
-                Status = ReservationStatus.Pending,
+                //Status = ReservationStatus.Pending,
                 ClientSecret = paymentIntent.ClientSecret,
             };
         }

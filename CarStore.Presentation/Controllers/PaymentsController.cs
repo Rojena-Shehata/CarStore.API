@@ -15,6 +15,8 @@ namespace CarStore.Presentation.Controllers
     [Route("api/payments")]
     public class PaymentsController : ApiBaseController
     {
+        //& "C:\Tools\stripe_extracted\stripe.exe" trigger payment_intent.succeeded
+
         private readonly IConfiguration _configuration;
         private readonly IPaymentService _paymentservice;
         private readonly ILogger<PaymentsController> _logger;
