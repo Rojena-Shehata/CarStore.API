@@ -291,7 +291,7 @@ using System.Threading.Tasks;
                // Status = ReservationStatus.Pending,
                 BookingReference = GenerateBookingReference(),
                 TotalPrice= totalPrice,
-                RentnalDurationInDays= (int)dailyPrice,
+                RentnalDurationInDays= rentalDays,
                 // Driver information
                 DriverDetails = new DriverDetails
                 {
@@ -340,7 +340,6 @@ using System.Threading.Tasks;
                 .Add(rentalPayment);
 
             await _unitOfWork.SaveChangesAsync();
-            Console.WriteLine($"ClientSecret is {paymentIntent.ClientSecret}");
 
             // 12. Return reservation and payment details
             return new ReservationPaymentDto
