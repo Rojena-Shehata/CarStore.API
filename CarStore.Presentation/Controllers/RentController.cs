@@ -2,6 +2,7 @@
 using CarStore.Shared;
 using CarStore.Shared.C_DTOs;
 using CarStore.Shared.C_DTOs.CarModuleDtos;
+using CarStore.Shared.C_DTOs.RentModuleDtos;
 using CarStore.Shared.CommonResult;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -19,9 +20,11 @@ namespace CarStore.Presentation.Controllers
     public class RentController : ApiBaseController
     {
         private readonly IRentService _rentService;
-        public RentController(IRentService rentService)
+        private readonly IRentReservationConfirmationService _rentReservationConfirmationService;
+        public RentController(IRentService rentService , IRentReservationConfirmationService rentReservationConfirmationService)
         {
             _rentService = rentService;
+            _rentReservationConfirmationService = rentReservationConfirmationService;
         }
         /*-----------------------------------------------------------------*/
         [Authorize]
@@ -66,6 +69,15 @@ namespace CarStore.Presentation.Controllers
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var result = await _rentService.CreateReservation(userId, dto);
+            return HandleResult(result);
+        }
+        /*------------------------------------------------------------*/
+        [Authorize]
+        [HttpGet("{reservationId}/Confirm-Reservation")]
+        public async Task<ActionResult<Result<BookingConfirmationDto>>> ConfirmReservation(int reservationId)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var result = await _rentReservationConfirmationService.GetConfirmationAsync(userId, reservationId);
             return HandleResult(result);
         }
     } 

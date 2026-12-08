@@ -24,6 +24,7 @@ namespace CarStore.Services.Extensions
             services.AddScoped<IRentService, RentService>();
             services.AddScoped<IPaymentService, PaymentService>();
             services.AddScoped<IStripePaymentService, StripePaymentService>();
+            services.AddScoped<IRentReservationConfirmationService, RentReservationConfirmationService>();
 
             services.Configure<SmtpSettings>(configuration.GetSection("SmtpSettings"));
             services.Configure<JwtSettings>(configuration.GetSection("JwtSettings"));
