@@ -92,13 +92,28 @@ namespace CarStore.Services
             payment.PaymentStatus = PaymentStatus.Paid;
             payment.PaymentDate = DateTime.UtcNow;
 
-            // 7. Update Reservation
-            // Never reactivate a reservation that was already cancelled.
             if (payment.Reservation.Status != ReservationStatus.Cancelled)
             {
                 payment.Reservation.Status = ReservationStatus.Active;
-            }
 
+                // Generate QR Token only once
+                if (string.IsNullOrWhiteSpace(payment.Reservation.QrToken))
+                {
+                    payment.Reservation.QrToken =
+                        Guid.NewGuid().ToString("N");
+                }
+            }
+            if (payment.Reservation.Status != ReservationStatus.Cancelled)
+            {
+                payment.Reservation.Status = ReservationStatus.Active;
+
+                // Generate QR Token only once
+                if (string.IsNullOrWhiteSpace(payment.Reservation.QrToken))
+                {
+                    payment.Reservation.QrToken =
+                        Guid.NewGuid().ToString("N");
+                }
+            }
             // 8. Save changes
             await _unitOfWork.SaveChangesAsync();
         }

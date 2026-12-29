@@ -28,14 +28,29 @@ namespace CarStore.Services
         {
             // 1. Find reservation and load related data
             var reservation = await _unitOfWork
-                .GetRepository<Reservation, int>()
-                .GetTable()
-                .Include(r => r.Car)
-                .Include(r => r.PickupOffice)
-                .Include(r => r.ReturnOffice)
-                .FirstOrDefaultAsync(r =>
-                    r.Id == reservationId &&
-                    r.UserId == userId);
+             .GetRepository<Reservation, int>()
+             .GetTable()
+             .Where(r =>
+                 r.Id == reservationId &&
+                 r.UserId == userId)
+             .Select(r => new BookingConfirmationDto
+             {
+                 ReservationId = r.Id,
+                 BookingReference = r.BookingReference,
+
+                 CarName = r.Car!.Name,
+
+                 PickupDate = r.PickupDate,
+                 ReturnDate = r.ReturnDate,
+
+                 PickupOffice = r.PickupOffice!.Name!,
+                 ReturnOffice = r.ReturnOffice!.Name!,
+
+                 RentalDays = r.RentnalDurationInDays,
+                 TotalAmount = r.TotalPrice,
+                 QrToken = r.QrToken
+             })
+             .FirstOrDefaultAsync();
 
             if (reservation is null)
             {
@@ -62,20 +77,20 @@ namespace CarStore.Services
             // 3. Map reservation data to BookingConfirmationDto
             var confirmation = new BookingConfirmationDto
             {
-                ReservationId = reservation.Id,
+                ReservationId = reservation.ReservationId,
                 BookingReference = reservation.BookingReference,
 
-                CarName = reservation.Car?.Name ?? "Unknown",
+                CarName = reservation.CarName ?? "Unknown",
 
                 PickupDate = reservation.PickupDate,
                 ReturnDate = reservation.ReturnDate,
 
-                PickupOffice = reservation.PickupOffice?.Name ?? "Unknown",
-                ReturnOffice = reservation.ReturnOffice?.Name ?? "Not specified",
+                PickupOffice = reservation.PickupOffice,
+                ReturnOffice = reservation.ReturnOffice,
 
-                RentalDays = reservation.RentnalDurationInDays,
-                TotalAmount = reservation.TotalPrice,
-
+                RentalDays = reservation.RentalDays,
+                TotalAmount = reservation.TotalAmount,
+                QrToken= reservation.QrToken,
                 Currency = "EGP",
                 PaymentStatus = PaymentStatus.Paid.ToString()
             };

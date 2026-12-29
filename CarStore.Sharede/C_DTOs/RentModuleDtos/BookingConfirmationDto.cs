@@ -24,5 +24,6 @@ namespace CarStore.Shared.C_DTOs.RentModuleDtos
         public string Currency { get; set; } = "EGP";
 
         public string PaymentStatus { get; set; } = null!;
+        public string QrToken { get; set; } = string.Empty;
     }
 }
